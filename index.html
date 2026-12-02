@@ -1,195 +1,151 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MALIHA × ANIK — Our Eternal Universe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MALIHA × ANIK | Forever & Always</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Hind+Siliguri:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Main Website Content -->
-  <div id="main-content">
-    
-    <!-- Floating Music Player -->
-    <div class="music-player glass">
-      <button id="music-toggle" title="Play/Pause Romantic Song">🎵</button>
-      <div class="music-info">
-        <span class="song-title">আমাদের ভালোবাসার গান</span>
-        <span class="song-status" id="song-status">Click 🎵 to Play</span>
-      </div>
-      <audio id="bg-music" loop>
-        <source src="assets/song.mp3" type="audio/mpeg">
-      </audio>
+    <!-- ব্যাকগ্রাউন্ড স্টারস / ইউনিভার্স ইফেক্ট -->
+    <canvas id="universe-canvas"></canvas>
+
+    <!-- রোমান্টিক মিউজিক প্লেয়ার -->
+    <div class="music-player">
+        <button id="music-toggle" title="Play/Pause Romantic Music">🎵 Play Music</button>
+        <audio id="bg-music" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar glass">
-      <div class="logo">M <span>×</span> A</div>
-      <ul>
-        <li><a href="#story">Love Story</a></li>
-        <li><a href="#counter">Live Counter</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#letter">Letter</a></li>
-        <li><a href="#gift">3D Gift</a></li>
-        <li><a href="#universe">Universe</a></li>
-        <li><a href="#quiz">Quiz</a></li>
-        <li><a href="#future">Future</a></li>
-      </ul>
-    </nav>
-
-    <!-- Hero Section -->
+    <!-- হিরো সেকশন -->
     <header class="hero">
-      <canvas id="starfield"></canvas>
-      <div class="hero-content">
-        <p class="eyebrow">A LUXURY ROMANTIC CHRONICLE</p>
-        <h1 class="main-title">MALIHA <span class="gold-amp">&amp;</span> ANIK</h1>
-        <p class="tagline">"তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায়, যার কোনো শেষ নেই।"</p>
-        <a href="#story" class="gold-btn">Explore Our Love</a>
-      </div>
+        <div class="hero-content fade-in">
+            <p class="subtitle">A Journey of Eternal Love</p>
+            <h1 class="main-title">MALIHA <span>×</span> ANIK</h1>
+            <p class="tagline">হাজার বছরের পথচলায় তুমিই আমার একমাত্র গন্তব্য</p>
+            <a href="#counter" class="btn-luxury">আমাদের গল্প দেখুন ↓</a>
+        </div>
     </header>
 
-    <!-- Live Love Counter -->
-    <section id="counter" class="section">
-      <h2 class="section-title">Live Love Counter</h2>
-      <p class="section-sub">প্রতিটি সেকেন্ড, প্রতিটি মুহূর্ত শুধু তোমার সাথে</p>
-      <div class="counter-grid">
-        <div class="counter-box glass"><span id="days">00</span><label>Days</label></div>
-        <div class="counter-box glass"><span id="hours">00</span><label>Hours</label></div>
-        <div class="counter-box glass"><span id="minutes">00</span><label>Minutes</label></div>
-        <div class="counter-box glass"><span id="seconds">00</span><label>Seconds</label></div>
-      </div>
+    <!-- ১. লাইভ লাভ কাউন্টার (Live Love Counter) -->
+    <section id="counter" class="section glass-card">
+        <h2 class="section-title">আমাদের ভালোবাসার প্রতিটি মুহূর্ত</h2>
+        <p class="section-desc">যেদিন থেকে আমাদের হৃদয় এক হয়েছিল...</p>
+        <div class="counter-grid" id="love-counter">
+            <div class="time-box"><span id="days">00</span><p>দিন</p></div>
+            <div class="time-box"><span id="hours">00</span><p>ঘণ্টা</p></div>
+            <div class="time-box"><span id="minutes">00</span><p>মিনিট</p></div>
+            <div class="time-box"><span id="seconds">00</span><p>সেকেন্ড</p></div>
+        </div>
     </section>
 
-    <!-- Our Love Story -->
+    <!-- ২. আওয়ার লাভ স্টোরি (Our Love Story) -->
     <section id="story" class="section">
-      <h2 class="section-title">Our Love Story</h2>
-      <div class="timeline">
-        <div class="timeline-item glass">
-          <span class="date">প্রথম দেখা</span>
-          <h3>যেদিন আমাদের চোখ প্রথম কথা বলেছিল</h3>
-          <p>সেই মুহূর্ত থেকেই বুঝতে পেরেছিলাম, আমার পৃথিবীটা বদলে যেতে শুরু করেছে।</p>
+        <h2 class="section-title">Our Love Story</h2>
+        <div class="timeline">
+            <div class="timeline-item glass-card">
+                <span class="date">প্রথম দেখা</span>
+                <h3>চোখে চোখ রাখার সেই মুহূর্ত</h3>
+                <p>সেদিন প্রথম বুঝতে পেরেছিলাম, পৃথিবীর সবচেয়ে সুন্দর অনুভূতিটা ঠিক কেমন হয়।</p>
+            </div>
+            <div class="timeline-item glass-card">
+                <span class="date">প্রথম কথা</span>
+                <h3>অফুরন্ত গল্পের শুরু</h3>
+                <p>সময় কীভাবে কেটে যেত টেরই পেতাম না। তোমার কণ্ঠে যেন জাদু মিশে ছিল।</p>
+            </div>
+            <div class="timeline-item glass-card">
+                <span class="date">আজ এবং চিরকাল</span>
+                <h3>একসাথে পথচলা</h3>
+                <p>সব বাধা পেরিয়ে আজ আমরা একসাথে, আর সামনের পুরো জীবনটাও এভাবেই কাটাতে চাই।</p>
+            </div>
         </div>
-        <div class="timeline-item glass">
-          <span class="date">প্রথম অনুভূতি</span>
-          <h3>নীরবতায় লুকানো ভালোবাসা</h3>
-          <p>তোমার হাসিটা আমার প্রতিদিনের ক্লান্তি দূর করার একমাত্র ওষুধ হয়ে উঠল।</p>
-        </div>
-        <div class="timeline-item glass">
-          <span class="date">চিরকালের পথচলা</span>
-          <h3>একসাথে হাতে হাত রেখে</h3>
-          <p>ঝড়-বৃষ্টি কিংবা রোদ—সব ঋতুতেই আমরা একে অপরের ছায়া হয়ে আছি।</p>
-        </div>
-      </div>
     </section>
 
-    <!-- Photo Gallery -->
-    <section id="gallery" class="section">
-      <h2 class="section-title">Captured Memories</h2>
-      <div class="gallery-grid">
-        <div class="photo-frame glass">
-          <img src="assets/photo1.jpg" alt="Maliha & Anik 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600'">
-          <div class="caption">আমাদের প্রিয় মুহূর্ত</div>
-        </div>
-        <div class="photo-frame glass">
-          <img src="assets/photo2.jpg" alt="Maliha & Anik 2" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600'">
-          <div class="caption">একসাথে পথচলা</div>
-        </div>
-        <div class="photo-frame glass">
-          <img src="assets/photo3.jpg" alt="Maliha & Anik 3" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600'">
-          <div class="caption">অফুরন্ত ভালোবাসা</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Love Letter -->
+    <!-- ৩. লাভ লেটার (Love Letter) -->
     <section id="letter" class="section">
-      <h2 class="section-title">A Letter For Maliha</h2>
-      <div class="letter-paper glass">
-        <p class="salutation">প্রিয় মালিহা,</p>
-        <p class="letter-body">
-          পৃথিবীর সব শব্দ এক করলেও হয়তো তোমাকে কতটা ভালোবাসি তা পুরোপুরি বোঝানো সম্ভব নয়। 
-          তুমি আমার জীবনের সেই শান্ত বিকেল, যেখানে সব অস্থিরতা থেমে যায়। 
-          তোমার প্রতিটি হাসি, অভিমান আর ভালোবাসা আমার কাছে অমূল্য। 
-          সারাটা জীবন এভাবেই তোমার পাশে থাকতে চাই।
-        </p>
-        <p class="signature">ইতি,<br><span>তোমার অনিক</span></p>
-      </div>
+        <div class="letter-container glass-card">
+            <h2 class="section-title">তোমার জন্য একটি চিঠি</h2>
+            <div class="letter-body">
+                <p>প্রিয় মালিহা,</p>
+                <p>
+                    শব্দ দিয়ে কখনোই বোঝানো সম্ভব নয় তুমি আমার জীবনে কতটা জুড়ে আছো। আমার প্রতিটি সকাল শুরু হয় তোমার ভাবনা দিয়ে, আর রাত নামে তোমার হাসির স্মৃতি নিয়ে। জীবন যতই কঠিন হোক না কেন, তোমার হাতটা ধরে থাকলে মনে হয় আমি পুরো পৃথিবী জয় করতে পারি।
+                </p>
+                <p>
+                    তুমি আমার শান্তি, আমার ভালোবাসা, এবং আমার সবচেয়ে সুন্দর বাস্তবতা। সারাজীবন এভাবেই পাশে থেকো।
+                </p>
+                <p class="signature">ইতি,<br>তোমার অনিক ❤️</p>
+            </div>
+        </div>
     </section>
 
-    <!-- 3D Gift Surprise -->
+    <!-- ৪. থ্রি-ডি গিফট সারপ্রাইজ (3D Gift Surprise) -->
     <section id="gift" class="section">
-      <h2 class="section-title">3D Gift Surprise</h2>
-      <p class="section-sub">বক্সটিতে ক্লিক করে তোমার সারপ্রাইজটি খোলো</p>
-      <div class="gift-container">
-        <div class="gift-box" id="gift-box">
-          <div class="gift-lid"></div>
-          <div class="gift-body"></div>
-          <div class="gift-ribbon-v"></div>
-          <div class="gift-ribbon-h"></div>
+        <h2 class="section-title">তোমার জন্য একটি ছোট্ট সারপ্রাইজ</h2>
+        <p class="section-desc">বক্সটির ওপর ক্লিক করে খুলে দেখো!</p>
+        <div class="gift-scene" id="gift-box">
+            <div class="gift-cube">
+                <div class="face front">🎁</div>
+                <div class="face back">❤️</div>
+                <div class="face right">✨</div>
+                <div class="face left">🌹</div>
+                <div class="face top">Tap Me</div>
+                <div class="face bottom"></div>
+            </div>
         </div>
-        <div id="gift-reveal" class="gift-message glass hidden">
-          <h3>💍 একটি চিরন্তন প্রতিশ্রুতি</h3>
-          <p>"আমার হৃদয়ের চাবিটা চিরকালের জন্য শুধু তোমার নামেই লেখা রইল, মালিহা। I Love You Forever!"</p>
+        <div id="gift-message" class="hidden glass-card">
+            <h3>💍 সারাজীবনের প্রতিশ্রুতি!</h3>
+            <p>আমার হৃদয়ের সবটুকু ভালোবাসা এবং আগামী দিনের প্রতিটি সূর্যোদয় শুধু তোমার নামে লিখে দিলাম। I Love You Forever, Maliha!</p>
         </div>
-      </div>
     </section>
 
-    <!-- Our Universe -->
-    <section id="universe" class="section">
-      <h2 class="section-title">Our Universe</h2>
-      <p class="section-sub">আমাদের ভালোবাসার আকাশে উজ্জ্বল নক্ষত্রগুলো ছুঁয়ে দেখো</p>
-      <div class="universe-box glass" id="universe-box">
-        <div class="star-node" style="top: 25%; left: 20%;" data-msg="⭐ তুমি আমার জীবনের ধ্রুবতারা">✦</div>
-        <div class="star-node" style="top: 60%; left: 45%;" data-msg="🌙 তোমার হাসিতেই আমার পূর্ণিমা">✦</div>
-        <div class="star-node" style="top: 30%; left: 75%;" data-msg="💫 হাজার জন্ম হলেও আমি তোমাকেই চাই">✦</div>
-        <div class="star-node" style="top: 70%; left: 80%;" data-msg="❤️ MALIHA × ANIK = INFINITY">✦</div>
-        <p id="star-display" class="star-quote">যেকোনো তারায় ক্লিক করো...</p>
-      </div>
-    </section>
-
-    <!-- Relationship Quiz -->
-    <section id="quiz" class="section">
-      <h2 class="section-title">Relationship Quiz</h2>
-      <div class="quiz-box glass">
-        <p id="quiz-question">১. অনিকের সবচেয়ে প্রিয় মানুষ কে?</p>
-        <div class="quiz-options">
-          <button class="quiz-opt" onclick="checkAnswer(true)">মালিহা (Maliha)</button>
-          <button class="quiz-opt" onclick="checkAnswer(false)">অন্য কেউ</button>
+    <!-- ৫. আওয়ার ইউনিভার্স (Our Universe) -->
+    <section id="universe" class="section glass-card">
+        <h2 class="section-title">Our Universe</h2>
+        <p class="section-desc">আমাদের আকাশের উজ্জ্বল নক্ষত্রগুলোতে ক্লিক করো</p>
+        <div class="stars-container">
+            <button class="star-btn" data-msg="তুমি হাসলে আমার পুরো পৃথিবী আলোকিত হয়ে যায় ✨">★ নক্ষত্র ১</button>
+            <button class="star-btn" data-msg="তোমার সাথে কাটানো প্রতিটি সেকেন্ড আমার প্রিয় স্মৃতি 🌙">★ নক্ষত্র ২</button>
+            <button class="star-btn" data-msg="হাজার জন্ম পেলেও আমি বারবার তোমাকেই বেছে নেব 💫">★ নক্ষত্র ৩</button>
         </div>
-        <p id="quiz-result"></p>
-      </div>
+        <p id="star-display" class="star-quote">যেকোনো একটি নক্ষত্র স্পর্শ করো...</p>
     </section>
 
-    <!-- Future Together -->
+    <!-- ৬. রিলেশনশিপ কুইজ (Relationship Quiz) -->
+    <section id="quiz" class="section glass-card">
+        <h2 class="section-title">Relationship Quiz</h2>
+        <div id="quiz-container">
+            <p id="quiz-question">প্রশ্ন লোড হচ্ছে...</p>
+            <div id="quiz-options" class="options-grid"></div>
+            <p id="quiz-result"></p>
+        </div>
+    </section>
+
+    <!-- ৭. ফিউচার টুগেদার (Future Together) -->
     <section id="future" class="section">
-      <h2 class="section-title">Future Together</h2>
-      <div class="future-grid">
-        <div class="future-card glass">
-          <span>🏡</span>
-          <h3>আমাদের স্বপ্নের ঘর</h3>
-          <p>যেখানে প্রতিদিন সকাল হবে এক কাপ চা আর তোমার মিষ্টি হাসি দিয়ে।</p>
+        <h2 class="section-title">Future Together</h2>
+        <div class="future-grid">
+            <div class="future-card glass-card">
+                <h3>🏡 আমাদের স্বপ্নের ঘর</h3>
+                <p>যেখানে প্রতিদিন বিকেলে এক কাপ চা আর তোমার গল্প থাকবে।</p>
+            </div>
+            <div class="future-card glass-card">
+                <h3>✈️ একসাথে বিশ্বভ্রমণ</h3>
+                <p>পাহাড় থেকে সমুদ্র—হাতে হাত রেখে সব সুন্দর জায়গা ঘুরে দেখা।</p>
+            </div>
+            <div class="future-card glass-card">
+                <h3>👵👴 একসাথে বৃদ্ধ হওয়া</h3>
+                <p>চুলে পাক ধরলেও ভালোবাসা থাকবে ঠিক প্রথম দিনের মতোই সতেজ।</p>
+            </div>
         </div>
-        <div class="future-card glass">
-          <span>✈️</span>
-          <h3>বিশ্ব ভ্রমণ</h3>
-          <p>পাহাড় থেকে সমুদ্র—হাতে হাত রেখে পুরো পৃথিবী ঘুরে দেখা।</p>
-        </div>
-        <div class="future-card glass">
-          <span>👵👴</span>
-          <h3>বৃদ্ধ বয়স পর্যন্ত</h3>
-          <p>চুল পেকে গেলেও ঠিক আজকের মতোই একে অপরের প্রেমে পড়ে থাকা।</p>
-        </div>
-      </div>
     </section>
 
     <footer>
-      <p>Crafted with Endless Love by <strong>ANIK</strong> for <strong>MALIHA</strong> © 2026</p>
+        <p>Crafted with Endless Love for Maliha by Anik © 2026</p>
     </footer>
-  </div>
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
