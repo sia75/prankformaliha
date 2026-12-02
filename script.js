@@ -1,38 +1,33 @@
-// ১. আমাদের সম্পর্ক শুরুর তারিখ (এখানে আপনার সঠিক তারিখ দিন)
-const RELATIONSHIP_START = new Date("2023-02-14T00:00:00"); // YYYY-MM-DD format
+// ১. আমাদের বিশেষ দিন কনফিগারেশন (এখানে আপনার তারিখ পরিবর্তন করুন)
+const RELATIONSHIP_START = new Date("2024-10-7/11T00:00:00"); // YYYY-MM-DD format
 
-// Music Player Controls
 const bgMusic = document.getElementById("bg-music");
 const songStatus = document.getElementById("song-status");
-const musicToggle = document.getElementById("music-toggle");
 
-musicToggle.addEventListener("click", () => {
+// Music Toggle Button
+document.getElementById("music-toggle").addEventListener("click", () => {
   if (bgMusic.paused) {
-    bgMusic.play().then(() => {
-      songStatus.textContent = "Playing ♪";
-    }).catch(() => {
-      songStatus.textContent = "Add assets/song.mp3";
-    });
+    bgMusic.play();
+    songStatus.textContent = "Playing ♪";
   } else {
     bgMusic.pause();
     songStatus.textContent = "Paused";
   }
 });
 
-// প্রথমবার পেজে ক্লিক করলে অটো গান চালু করার চেষ্টা (ব্রাউজার পলিসি অনুযায়ী)
-document.addEventListener("click", function startOnce() {
-  if (bgMusic.paused) {
+// পেজের যেকোনো জায়গায় প্রথম ক্লিকে গান চালু করার জন্য
+document.body.addEventListener("click", () => {
+  if (bgMusic.paused && songStatus.textContent === "Click 🎵 to Play") {
     bgMusic.play().then(() => {
       songStatus.textContent = "Playing ♪";
     }).catch(() => {});
   }
-  document.removeEventListener("click", startOnce);
-});
+}, { once: true });
 
 // ২. Live Love Counter
 function updateCounter() {
   const now = new Date();
-  const diff = Math.max(0, now - RELATIONSHIP_START);
+  const diff = now - RELATIONSHIP_START;
 
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
@@ -77,13 +72,8 @@ function checkAnswer(isCorrect) {
 // ৬. Hero Starfield Canvas
 const canvas = document.getElementById("starfield");
 const ctx = canvas.getContext("2d");
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
 const stars = Array.from({ length: 120 }, () => ({
   x: Math.random() * canvas.width,
