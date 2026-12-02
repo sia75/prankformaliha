@@ -1,5 +1,5 @@
-// ১. সম্পর্কের শুরুর তারিখ সেট করুন (YYYY-MM-DDTHH:MM:SS)
-const relationshipStartDate = new Date("2024-10-07-11T00:00:00").getTime();
+// ১. সম্পর্কের শুরুর তারিখ সেট করুন (YYYY-MM-DD)
+const relationshipStartDate = new Date("2024-10-7/11").getTime();
 
 function updateLoveCounter() {
     const now = new Date().getTime();
