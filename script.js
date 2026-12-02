@@ -1,6 +1,6 @@
 // ১. আমাদের বিশেষ দিন ও পিন কনফিগারেশন (এখানে আপনার তারিখ ও পিন পরিবর্তন করুন)
 const SECRET_PIN = "1201"; 
-const RELATIONSHIP_START = new Date("2024-10-7/11T00:00:00"); // YYYY-MM-DD format
+const RELATIONSHIP_START = new Date("2024-10-7-11T00:00:00"); // YYYY-MM-DD format
 
 // Secret PIN Unlock & Auto-Play Music
 const unlockBtn = document.getElementById("unlock-btn");
