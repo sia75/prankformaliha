@@ -10,27 +10,15 @@
 </head>
 <body>
 
-  <!-- Secret PIN Lock Screen -->
-  <div id="pin-screen" class="pin-overlay">
-    <div class="pin-card glass">
-      <p class="subtitle">PRIVATE SANCTUARY</p>
-      <h1>MALIHA <span>×</span> ANIK</h1>
-      <p class="hint">আমাদের বিশেষ দিনটির পিন কোড দাও (Default: 1201)</p>
-      <input type="password" id="pin-input" maxlength="4" placeholder="••••" />
-      <button id="unlock-btn" class="gold-btn">Unlock Our World</button>
-      <p id="pin-error" class="error-msg"></p>
-    </div>
-  </div>
-
   <!-- Main Website Content -->
-  <div id="main-content" class="hidden">
+  <div id="main-content">
     
     <!-- Floating Music Player -->
     <div class="music-player glass">
       <button id="music-toggle" title="Play/Pause Romantic Song">🎵</button>
       <div class="music-info">
         <span class="song-title">আমাদের ভালোবাসার গান</span>
-        <span class="song-status" id="song-status">Paused</span>
+        <span class="song-status" id="song-status">Click 🎵 to Play</span>
       </div>
       <audio id="bg-music" loop>
         <source src="assets/song.mp3" type="audio/mpeg">
